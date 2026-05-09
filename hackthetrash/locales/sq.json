@@ -1,0 +1,143 @@
+{
+  "app": {
+    "name": "HackTheTrash",
+    "tagline": "Së bashku të pastrojmë Prishtinën."
+  },
+  "nav": {
+    "home": "Kreu",
+    "report": "Raporto",
+    "map": "Harta",
+    "dashboard": "Paneli",
+    "stats": "Statistika",
+    "about": "Rreth nesh",
+    "settings": "Cilësimet",
+    "signIn": "Hyr",
+    "language": "Gjuha"
+  },
+  "home": {
+    "ctaReport": "Raporto Mbeturina",
+    "ctaMap": "Shih Hartën",
+    "subtitle": "Ke parë mbeturina ilegale në Prishtinë? Bëj një foto, vendos pikën, ndrysho qytetin tënd.",
+    "howItWorks": "Si funksionon",
+    "step1": "Foto",
+    "step1d": "Fotografo mbeturinat e hedhura",
+    "step2": "Vendndodhja",
+    "step2d": "Zbulim automatik ose pin GPS",
+    "step3": "Dërgo",
+    "step3d": "Në mënyrë anonime ose i regjistruar",
+    "stats": {
+      "reports": "{{count}} raporte",
+      "cleaned": "{{count}} të pastruara",
+      "cities": "{{count}} lagje"
+    },
+    "pristina": "Projekt pilot për qytetin e Prishtinës - na ndihmoni të hartografojmë mbeturinat ilegale në lagjen tuaj."
+  },
+  "report": {
+    "title": "Raporto Mbeturina të Paligjshme",
+    "photos": "Fotografi (maksimumi 5)",
+    "addPhoto": "Shto foto",
+    "takePhoto": "Bëj Foto",
+    "fromLibrary": "Nga Galeria",
+    "tapToRemove": "shtyp për ta hequr",
+    "location": "Vendndodhja",
+    "useMyLocation": "Përdor vendndodhjen time",
+    "updateLocation": "Përditëso vendndodhjen",
+    "trashType": "Çfarë lloji mbeturine?",
+    "size": "Madhësia",
+    "small": "E vogël",
+    "medium": "Mesatare",
+    "large": "E madhe",
+    "description": "Përshkrim (opsional)",
+    "descriptionPlaceholder": "p.sh. Grumbull mbetjesh ndërtimi pranë hyrjes së parkut",
+    "anonymous": "Dërgo në mënyrë anonime",
+    "submit": "DËRGO RAPORTIN",
+    "submitting": "Po dërgohet...",
+    "queuedTitle": "Ruajtur jashtë linje",
+    "queuedBody": "Jeni jashtë linje. Raporti u ruajt dhe do të dërgohet automatikisht sapo të lidheni në internet.",
+    "errorMissingLocation": "Ju lutemi shtoni një vendndodhje.",
+    "errorMissingPhoto": "Ju lutemi shtoni të paktën një fotografi.",
+    "errorSubmit": "Dështoi dërgimi. A po funksionon backend-i?"
+  },
+  "tags": {
+    "Plastic": "Plastikë",
+    "E-waste": "Mbeturina elektronike",
+    "Hazardous": "Të rrezikshme",
+    "Construction": "Ndërtimi",
+    "Organic": "Organike",
+    "Other": "Të tjera"
+  },
+  "status": {
+    "reported": "E raportuar",
+    "verified": "E verifikuar",
+    "cleaning": "Po pastrohet",
+    "cleaned": "E pastruar",
+    "rejected": "E refuzuar"
+  },
+  "success": {
+    "title": "Faleminderit!",
+    "body": "Raporti juaj u shtua në hartën publike. Tani shfaqet si një pikë e re në shtresën OpenStreetMap.",
+    "seeOnMap": "Shihe në hartë",
+    "backHome": "Kthehu te kreu"
+  },
+  "map": {
+    "loading": "Po ngarkohen raportet...",
+    "refresh": "Rifresko",
+    "demoMode": "Po shfaqen të dhëna demo (serveri nuk arrihet)",
+    "yourReport": "(raporti juaj)",
+    "legend": "Legjenda",
+    "filters": "Filtrat",
+    "showing": "Po shfaqen {{count}} raporte",
+    "lastUpdated": "Përditësimi i fundit: {{time}}",
+    "filterStatus": "Statusi",
+    "filterSeverity": "Përmasa",
+    "filterType": "Lloji",
+    "filterDate": "Data",
+    "last30days": "30 ditët e fundit",
+    "last7days": "7 ditët e fundit",
+    "allTime": "Gjithë kohën"
+  },
+  "dashboard": {
+    "title": "Paneli i Autoritetit",
+    "total": "Gjithsej",
+    "queue": "Radha e raporteve",
+    "noReports": "Ende pa raporte.",
+    "loading": "Po ngarkohet...",
+    "header": "Radha e raporteve",
+    "columns": {
+      "id": "ID",
+      "status": "Statusi",
+      "severity": "Përmasa",
+      "description": "Përshkrimi",
+      "coords": "Koordinatat",
+      "aiScore": "Vlerësimi AI",
+      "created": "Krijuar"
+    }
+  },
+  "queue": {
+    "pending_one": "{{count}} raport në pritje",
+    "pending_other": "{{count}} raporte në pritje",
+    "syncNow": "Sinkronizo tani",
+    "syncing": "Po sinkronizohet...",
+    "lastSync": "Sinkronizimi i fundit: {{time}}",
+    "remove": "Hiq",
+    "noPending": "Asnjë raport në pritje."
+  },
+  "settings": {
+    "language": "Gjuha",
+    "offlineQueue": "Radha jashtë linje",
+    "pushNotifications": "Njoftimet push",
+    "pushRegistered": "I regjistruar: {{token}}...",
+    "pushNotRegistered": "I paregjistruar (simulator ose i refuzuar)"
+  },
+  "common": {
+    "back": "Mbrapa",
+    "cancel": "Anulo",
+    "save": "Ruaj",
+    "ok": "OK",
+    "loading": "Po ngarkohet..."
+  },
+  "lang": {
+    "en": "English",
+    "sq": "Shqip"
+  }
+}
