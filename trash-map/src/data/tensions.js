@@ -66,8 +66,8 @@ export const tensions = [
     status: 'open',
     shortDescription: 'INDEP/KAS extraction cites the strategy as 2024-2030 (revised April 2024). Mazreku/MMPHI deck cites it as 2024-2035, approved December 2024.',
     affects: {
-      nodeIds: ['mmphi'],
-      statLabels: ['National waste strategy'],
+      nodeIds: ['mmphi', 'cg'],
+      statLabels: ['National waste strategy', 'Current strategy'],
     },
     sources: [
       { abbr: 'PDF2', citation: 'enrichment-summary-pdf2.md §5' },
@@ -82,7 +82,7 @@ export const tensions = [
     status: 'open',
     shortDescription: 'INDEP/KAS: secondary legislation passed 2024, planned launch January 2025. Mazreku/MMPHI: DRS legal base in the new Law (Government approval Feb-Mar 2026; secondary legislation Feb-Mar 2027).',
     affects: {
-      nodeIds: ['mmphi'],
+      nodeIds: ['mmphi', 'mint', 'pro'],
       statLabels: ['DRS launch status'],
     },
     sources: [
@@ -114,7 +114,7 @@ export const tensions = [
     status: 'open',
     shortDescription: 'INDEP/KAS attributes a 2023→2024 plastic-bag-imports drop of 68.4% to Administrative Order 04/2025. A 2025-numbered order can\'t have caused a 2023-2024 drop.',
     affects: {
-      nodeIds: ['mmphi'],
+      nodeIds: ['mmphi', 'mint'],
       statLabels: ['Plastic bag imports change'],
     },
     sources: [

@@ -25,7 +25,7 @@ export const acronyms = [
   { short: 'MRD',      full: 'Ministry of Regional Development', category: 'gov-kosovo' },
   { short: 'AMMK',     full: 'Agjencia për Mbrojtjen e Mjedisit të Kosovës', english: 'Kosovo Environmental Protection Agency', category: 'gov-kosovo', note: 'Also written KEPA. Operates under MMPHI.' },
   { short: 'MINT',     full: 'Ministria e Industrisë, Ndërmarrësisë dhe Tregtisë', english: 'Ministry of Industry, Entrepreneurship and Trade', category: 'gov-kosovo' },
-  { short: 'KAS',      full: 'Agjencia e Statistikave të Kosovës', english: 'Kosovo Agency of Statistics', category: 'gov-kosovo', collisionNote: '⚠ Collides with KAS = Konrad-Adenauer-Stiftung (donors).' },
+  { short: 'KAS-stat', full: 'Agjencia e Statistikave të Kosovës', english: 'Kosovo Agency of Statistics', category: 'gov-kosovo', aliases: ['KAS', 'KAS (1)'], collisionNote: '⚠ Collides with KAS = Konrad-Adenauer-Stiftung (donors). Disambiguated as KAS-stat for safe lookup.' },
   { short: 'NIPHK',    full: 'National Institute of Public Health of Kosovo', english: 'IKSHPK in Albanian', category: 'gov-kosovo' },
   { short: 'KEK',      full: 'Korporata Energjetike e Kosovës', english: 'Kosovo Energy Corporation', category: 'gov-kosovo', note: 'Owns the land Mirash sits on.' },
   { short: 'HReg',     full: 'Hybrid Regulator', category: 'gov-kosovo', note: 'Proposed new institutional actor in the upcoming Law on Integrated Waste Management. Tariff setting, performance monitoring, dispute resolution. Operational from 2027.' },
@@ -91,7 +91,7 @@ export const acronyms = [
   // ── Donors / institutions ───────────────────────────────────────────
   { short: 'GIZ',      full: 'Gesellschaft für Internationale Zusammenarbeit', category: 'donors', note: 'German technical cooperation agency.' },
   { short: 'JICA',     full: 'Japan International Cooperation Agency', category: 'donors' },
-  { short: 'KAS-KAS',  full: 'Konrad-Adenauer-Stiftung', category: 'donors', collisionNote: '⚠ Collides with KAS = Kosovo Agency of Statistics.', note: 'Co-publisher of the April 2026 INDEP policy document.' },
+  { short: 'KAS-fdn',  full: 'Konrad-Adenauer-Stiftung', category: 'donors', aliases: ['KAS', 'KAS (2)', 'KAS-KAS'], collisionNote: '⚠ Collides with KAS = Kosovo Agency of Statistics. Disambiguated as KAS-fdn for safe lookup.', note: 'German Christian Democratic political foundation. Co-publisher of the April 2026 INDEP policy document.' },
   { short: 'INDEP',    full: 'Instituti për Politika Zhvillimore', english: 'Institute for Development Policy', category: 'donors', note: 'Pristina think tank; co-publisher of April 2026 policy doc.' },
   { short: 'DYVÓ',     full: 'DYVÓ', category: 'donors', note: 'NGO that authored the 2023 plastic waste research.' },
   { short: 'BECBA',    full: 'BECBA', category: 'donors', note: 'Project that produced the 2023 bio-waste study cited by INDEP/KAS.' },
@@ -104,10 +104,17 @@ export const acronyms = [
 
   // ── Communities / demographics ──────────────────────────────────────
   { short: 'RAE',      full: 'Roma, Ashkali, Egyptian', category: 'demographics', note: 'Minority communities; predominant in informal scavenger workforce.' },
+
+  // ── Whiteboard / informal references ────────────────────────────────
+  { short: 'AMN',        full: 'AMN', category: 'whiteboard', note: 'Almost certainly AMMK — whiteboard shorthand seen in early system-mapping notes.' },
+  { short: 'Code Watch', full: 'Code Watch', category: 'whiteboard', note: 'Independent watchdog/monitoring NGO (referenced on whiteboard, scope not yet verified in dossier).' },
 ]
 
 export function getAcronym(short) {
-  return acronyms.find(a => a.short === short) ?? null
+  // Direct match first, then alias match (handles KAS → KAS-stat / KAS-fdn collision).
+  return acronyms.find(a => a.short === short)
+      ?? acronyms.find(a => a.aliases?.includes(short))
+      ?? null
 }
 
 export function acronymsByCategory(category) {

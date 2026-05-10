@@ -13,10 +13,11 @@
 // New nodes added (not in v1): MoEcon, MoFin, MINT, NGO, Press, CDW Construction, HReg (future).
 //
 // Layout: 6 grid columns (stride 300px), 5 vertical tiers + a future-state tier above.
-//   y=-220  post-2027 future-state actors (HReg)
+//   y=-220  post-2027 future-state actors (HReg, PRO)
 //   y=100   external pressure
 //   y=420   national oversight
-//   y=740   municipal / political / civil-society
+//   y=580   national coordination sub-tier (CG, MoEd)
+//   y=740   municipal / political / civil-society (incl. Inspectorate)
 //   y=1060  operational
 //   y=1380  end actors / generators
 //
@@ -88,6 +89,53 @@ export const initialNodes = [
       ],
       quote: 'For tariff setting, performance monitoring and dispute resolution.',
       quoteSource: 'New Law on Integrated Waste Management (proposed) — slide 6, Mazreku/MMPHI deck',
+      quoteUrl: null,
+    },
+  },
+
+  // ── TIER 0 (cont.): Producer Responsibility Organizations (proposed) ──
+  // Future-state ghost actor. EPR-required PROs do not yet exist as known
+  // operators in Kosovo. Surfaces the "to-form" R cell in INDEP/KAS Recs 1, 3, 4.
+  {
+    id: 'pro',
+    type: 'actorNode',
+    position: { x: 980, y: -220 },
+    data: {
+      label: 'Producer Resp. Orgs',
+      fullName: 'Producer Responsibility Organizations (PROs) — proposed under EPR systems',
+      tier: 'regulator',
+      layers: ['policy', 'recommendations'],
+      horizons: ['future'],
+      role: 'Producer Responsibility Organizations are the operational R for Extended Producer Responsibility (EPR) systems and the Deposit Refund System (DRS). Created when EPR is operationalized for packaging, WEEE, batteries, textiles. None are publicly known to be operational in Kosovo as of May 2026 — referenced as "to-form" in the INDEP/KAS recommendations and the new Law on Integrated Waste Management.',
+      keyPerson: 'To be incorporated (post-Assembly approval of new Law, Aug-Sep 2026)',
+      leverage: [
+        'Operational responsibility for EPR + DRS collection',
+        'Industry-funded — shifts cost to producers under polluter-pays principle',
+        'Mandatory NWIS reporting under post-2027 secondary legislation',
+      ],
+      dependencies: [
+        'New Law on Integrated Waste Management (Assembly approval Aug-Sep 2026)',
+        'Secondary EPR legislation (Feb-Mar 2027)',
+        'Producer/industry willingness to fund + license PROs',
+        'MMPHI + MINT licensing capacity',
+      ],
+      fears: [
+        'Industry resistance blocking incorporation',
+        'Single-stream PROs failing to consolidate under EPR-wide framework',
+        'NWIS reporting burden without commensurate operational maturity',
+      ],
+      stats: [
+        { label: 'Status', value: 'Proposed — none operational yet',
+          sourceCitation: 'INDEP/KAS doc; raci/policy.md row 5-6', confidence: 'medium', year: '2026' },
+        { label: 'Streams (post-new-law)', value: 'Packaging, WEEE, batteries, ELV, tyres, textiles',
+          sourceCitation: 'Mazreku/MMPHI deck §6', confidence: 'medium' },
+        { label: 'Operational from', value: '~2027 (post secondary legislation)',
+          sourceCitation: 'Mazreku/MMPHI deck §2', confidence: 'medium' },
+        { label: 'INDEP/KAS recs implicating PROs', value: 'Rec 1 (data), Rec 3 (EPR), Rec 4 (DRS)',
+          sourceCitation: 'raci/recommendations.md', confidence: 'high' },
+      ],
+      quote: null,
+      quoteSource: null,
       quoteUrl: null,
     },
   },
@@ -316,6 +364,10 @@ export const initialNodes = [
           sourceCitation: 'Mazreku deck slide 4', confidence: 'medium' },
         { label: 'New Law on IWM',               value: 'Drafting Nov-Dec 2025 → Gov approval Feb-Mar 2026 → Assembly Aug-Sep 2026 → secondary legislation Feb-Mar 2027',
           sourceCitation: 'Mazreku/MMPHI deck §2', confidence: 'medium' },
+        { label: 'DRS launch status',            value: '2024 secondary legislation passed; planned Jan 2025 launch unverified — new Law replaces or strengthens',
+          sourceCitation: 'INDEP/KAS doc; Mazreku deck §6', confidence: 'tension', tensionId: 'tension-y' },
+        { label: 'Plastic bag imports change',   value: '−68.4% (2023→24) — attributed to Admin Order 04/2025 (date contested)',
+          sourceCitation: 'INDEP/KAS doc p.21', confidence: 'tension', tensionId: 'tension-plastic-bag-attribution' },
         { label: 'Action Plan budget',           value: '€41M (2024-2026)',
           sourceCitation: 'INDEP/KAS doc; MMPHI 2024', confidence: 'high' },
         { label: 'Total CE investment planned',  value: '€77M through 2030',
@@ -423,7 +475,9 @@ export const initialNodes = [
         { label: 'Environmental permits at landfills',    value: '0 — none have integrated permits',
           sourceCitation: 'Prishtina Insight 2025', confidence: 'high' },
         { label: 'Total municipal waste collected',       value: '471,278 t (2023) → 449,708 t (2024)',
-          sourceCitation: 'AMMK 2025 / INDEP/KAS', confidence: 'high' },
+          sourceCitation: 'AMMK 2025 / INDEP/KAS', confidence: 'high', tensionId: 'tension-z' },
+        { label: 'Total Kosovo waste generation (DYVO methodology)', value: '247,000 t (2014) → 284,000 t (2018)',
+          sourceCitation: 'AMMK Environmental Indicators 2018 (via DYVÓ)', confidence: 'tension', tensionId: 'tension-z' },
         { label: 'Service coverage (national)',           value: '93.6% (2023) → 90.9% (2024)',
           sourceCitation: 'AMMK 2025 / INDEP/KAS', confidence: 'high' },
         { label: 'Per capita generation',                 value: '240 kg/yr (2023) → 294 kg/yr (2024) — rising',
@@ -514,6 +568,90 @@ export const initialNodes = [
           sourceUrl: 'https://www.trade.gov/country-commercial-guides/kosovo-waste-management-and-recycling', confidence: 'high' },
         { label: 'KEK land (Mirash)',           value: 'Mirash sits on KEK-owned former coal pit (KEK is publicly owned)',
           sourceCitation: 'How Trash Works §1', confidence: 'high' },
+      ],
+      quote: null,
+      quoteSource: null,
+      quoteUrl: null,
+    },
+  },
+
+  // ── TIER 2.5: National coordination sub-tier (y=580) ──────────────────
+  // Cabinet-level + secondary-ministry actors referenced in the dossier RACI
+  // (raci/policy.md rows 2, 13, 14, 15 — raci/recommendations.md rows 2, 15).
+  // Placed between national-oversight (y=420) and municipal (y=740) to surface
+  // their cross-cutting coordination role without forcing a column re-layout.
+  {
+    id: 'cg',
+    type: 'actorNode',
+    position: { x: 80, y: 580 },
+    data: {
+      label: 'Office of the PM',
+      fullName: 'Council of Government / Office of the Prime Minister (CG)',
+      tier: 'national',
+      layers: ['policy', 'recommendations'],
+      horizons: ['now', 'future'],
+      role: 'Cabinet-level coordination. Establishment R for the proposed Inter-Ministerial Circular Economy Coordination Unit (INDEP/KAS Recommendation 2) — a high-leverage card because so many other recommendations depend on cross-ministerial coordination. Sponsoring authority for Government approval of the new Law on Integrated Waste Management (planned Feb-Mar 2026). Also informed (I) on every other recommendation row.',
+      keyPerson: null,
+      leverage: [
+        'Government decision authority for inter-ministerial bodies',
+        'Sponsorship of legislation through the Cabinet to the Assembly',
+        'Cross-Sector Coordination body convening power (proposed under new law)',
+      ],
+      dependencies: [
+        'MMPHI to draft the policy framework',
+        'Cabinet majority for approval votes',
+        'Inter-ministerial alignment (MMPHI · MINT · MoFin · MoEd · MoAg)',
+      ],
+      fears: [
+        'Coordination Unit becoming paper architecture without staffing/mandate',
+        'New Law timeline slipping under government rotation',
+      ],
+      stats: [
+        { label: 'INDEP/KAS Rec 2 — establishment R', value: 'Inter-Ministerial CE Coordination Unit (proposed; doesn\'t exist)',
+          sourceCitation: 'raci/recommendations.md row 2', confidence: 'high' },
+        { label: 'New Law sponsorship',                value: 'Government approval planned Feb-Mar 2026',
+          sourceCitation: 'Mazreku/MMPHI deck §2', confidence: 'medium' },
+        { label: 'Recommendations with CG role',       value: 'I on most rows; R on Rec 2',
+          sourceCitation: 'raci/recommendations.md', confidence: 'high' },
+      ],
+      quote: null,
+      quoteSource: null,
+      quoteUrl: null,
+    },
+  },
+  {
+    id: 'moed',
+    type: 'actorNode',
+    position: { x: 380, y: 580 },
+    data: {
+      label: 'Ministry of Education',
+      fullName: 'Ministry of Education (MoEd)',
+      tier: 'national',
+      layers: ['policy', 'recommendations'],
+      horizons: ['now', 'future'],
+      role: 'Operational R for the National Education + Awareness Program for Circular Economy (INDEP/KAS Recommendation 15). Curriculum integration is the implementation lever; MMPHI is the policy A. Citizens are R as the audience whose behavior is meant to change.',
+      keyPerson: null,
+      leverage: [
+        'Curriculum integration authority',
+        'School + university outreach channels',
+        'Co-funded campaigns with MMPHI + donors',
+      ],
+      dependencies: [
+        'MMPHI policy framework',
+        'Donor + MoFin co-financing for campaigns',
+        'Coordination with NGOs running parallel awareness programs (Atlas, DYVÓ, Let\'s Do It)',
+      ],
+      fears: [
+        'CE awareness deprioritized vs. core curriculum',
+        'Campaign budget cycles disrupting continuity',
+      ],
+      stats: [
+        { label: 'INDEP/KAS Rec 15 — curriculum R', value: 'National CE education + awareness program',
+          sourceCitation: 'raci/recommendations.md row 15', confidence: 'high' },
+        { label: 'DYVÓ awareness gap',              value: '"Most common answer: neither know what counts as illegal waste nor where to report"',
+          sourceCitation: 'DYVÓ 2023 §3', confidence: 'high' },
+        { label: 'Recommendations with MoEd role',  value: 'C on Rec 2; R on Rec 15',
+          sourceCitation: 'raci/recommendations.md', confidence: 'high' },
       ],
       quote: null,
       quoteSource: null,
@@ -707,6 +845,50 @@ export const initialNodes = [
       quote: 'Currently over 500 illegal landfills in Kosovo, source of bad odours, infection risk from stray animals and insects, polluted water leaks.',
       quoteSource: 'Luan Hasanaj (Let\'s Do It Kosovo), Balkan Insight 2025',
       quoteUrl: 'https://balkaninsight.com/2025/11/28/unbearable-the-legal-and-illegal-landfills-harming-lives-and-land-in-kosovo/',
+    },
+  },
+
+  {
+    id: 'inspectorate',
+    type: 'actorNode',
+    position: { x: 1280, y: 740 },
+    data: {
+      label: 'Municipal Inspectorate',
+      fullName: 'Municipal Inspectors / Inspectorates (INSP)',
+      tier: 'enforcement',
+      layers: ['enforcement', 'recommendations'],
+      horizons: ['now', 'future'],
+      role: 'Ground-level enforcement of waste regulations: inspecting operators for service compliance, fining illegal dumpers (households + construction sites), receiving citizen reports. Per the dossier enforcement RACI, inspectors are operational R on rows 2, 4, 5, 12 — but the A is misaligned in incentive: inspectors work for KOM, KOM is Pastrimi\'s shareholder. INDEP/KAS Recommendation 13 calls for strengthened enforcement against illegal dumping; the Trash Reporter app (HackTheTrash) is the citizen-side tool that produces evidence the inspectorate currently lacks.',
+      keyPerson: null,
+      leverage: [
+        'Authority to inspect + fine operators and dumpers',
+        'Receive citizen reports of illegal dumping (RACI enforcement row 12)',
+        'Evidence trail (photos, GPS, timestamps) when paired with civic-tech tools',
+      ],
+      dependencies: [
+        'Municipality (KOM) for political authorization',
+        'Police (POL) for backing on contested fines',
+        'Citizen reports to identify dumping incidents',
+        'Trash Reporter app for evidence routing (HackTheTrash)',
+      ],
+      fears: [
+        'Politically constrained from fining the public enterprise their Municipality owns',
+        'Sporadic enforcement targeting visible offenders, missing the largest CDW driver',
+        'Pastrimi-reported names + addresses → no further action (Springer 2023)',
+      ],
+      stats: [
+        { label: 'INDEP/KAS Rec 13 — operational R',  value: 'Strengthened enforcement against illegal dumping',
+          sourceCitation: 'raci/recommendations.md row 13', confidence: 'high' },
+        { label: 'Enforcement RACI rows',             value: 'R on rows 2, 4, 5, 12 (inspect, fine, receive reports)',
+          sourceCitation: 'raci/enforcement.md', confidence: 'high' },
+        { label: 'Construction-site enforcement',     value: 'Near-zero — Pastrimi reports + addresses → no action',
+          sourceCitation: 'Springer 2023', confidence: 'high' },
+        { label: 'Citizen reporting channel',         value: 'No formal channel — gap that HackTheTrash app fills',
+          sourceCitation: 'raci/enforcement.md row 12', confidence: 'high' },
+      ],
+      quote: 'Enforcement is sporadic, targets visible offenders, rarely households.',
+      quoteSource: 'Atlas Institute, summarized in raci/enforcement.md row 4',
+      quoteUrl: null,
     },
   },
 

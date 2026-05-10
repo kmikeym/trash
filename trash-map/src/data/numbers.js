@@ -13,19 +13,22 @@ export const CONFIDENCE = {
   medium:   'medium',   // single source, recent
   low:      'low',      // older or contested
   inferred: 'inferred', // derived, not directly cited
+  tension:  'tension',  // value is in active tension — see tensionId for the disagreement
 }
 
 // ── 1. Waste generation + collection ─────────────────────────────────
 export const wasteFigures = [
   { year: '2014',    metric: 'Total Kosovo waste generation',         value: '247,000 t',   src: 'DYVO',          confidence: 'medium' },
   { year: '2018',    metric: 'Total Kosovo waste generation',         value: '284,000 t',   src: 'DYVO',          confidence: 'medium' },
-  { year: '2023',    metric: 'Total municipal waste generation',      value: '~490,000 t/yr', src: 'HOW',         confidence: 'low',    tensionId: 'tension-generation-vs-collection' },
-  { year: '2023',    metric: 'Total municipal waste collected',       value: '471,278 t',   src: 'PDF2',          confidence: 'high' },
-  { year: '2024',    metric: 'Total municipal waste collected',       value: '449,708 t',   src: 'PDF2',          confidence: 'high' },
+  { year: '2023',    metric: 'Total municipal waste generation',      value: '~490,000 t/yr', src: 'HOW',         confidence: 'tension', tensionId: 'tension-generation-vs-collection' },
+  { year: '2023',    metric: 'Total municipal waste collected',       value: '471,278 t',   src: 'PDF2',          confidence: 'high', tensionId: 'tension-z' },
+  { year: '2024',    metric: 'Total municipal waste collected',       value: '449,708 t',   src: 'PDF2',          confidence: 'high', tensionId: 'tension-z' },
   { year: '2024',    metric: 'Waste deposited at sanitary landfills', value: '468,112 t',   src: 'PDF2',          confidence: 'medium' },
   { year: '2023',    metric: 'Per capita generation (AMMK)',          value: '240 kg/yr',   src: 'PDF2',          confidence: 'high' },
   { year: '2024',    metric: 'Per capita generation (AMMK)',          value: '294 kg/yr',   src: 'PDF2',          confidence: 'high' },
-  { year: '2023',    metric: 'Per capita generation (dossier)',       value: '~266 kg/yr (0.73 kg/day)', src: 'HOW', confidence: 'low', tensionId: 'tension-3' },
+  { year: '2023',    metric: 'Per capita generation (dossier)',       value: '~266 kg/yr (0.73 kg/day)', src: 'HOW', confidence: 'tension', tensionId: 'tension-3' },
+  { year: '2014',    metric: 'Total Kosovo waste generation (DYVO methodology)', value: '247,000 t', src: 'DYVO', confidence: 'tension', tensionId: 'tension-z' },
+  { year: '2018',    metric: 'Total Kosovo waste generation (DYVO methodology)', value: '284,000 t', src: 'DYVO', confidence: 'tension', tensionId: 'tension-z' },
   { year: '2023',    metric: 'Kosovo global ranking',                 value: '3rd worst — unsorted household waste', src: 'HOW', confidence: 'medium' },
   { year: '2023',    metric: 'Pristina population (city proper)',     value: '~200,000',    src: 'HOW',           confidence: 'medium' },
   { year: '2023',    metric: 'Pristina municipality population',      value: '~220,000',    src: 'HOW',           confidence: 'medium' },
@@ -40,7 +43,14 @@ export const recyclingFigures = [
   { year: '2030/35',  metric: 'Kosovo landfill share target',           value: '20%',  src: 'MAZ',      confidence: 'medium' },
   { year: '2023',     metric: 'Bio-waste currently separated/treated',  value: '~5%',  src: 'PDF2',     confidence: 'medium' },
   { year: 'ongoing',  metric: 'EU WEEE collection target',              value: '4 kg/capita/yr', src: 'PDF2', confidence: 'high' },
-  { year: '2023→24',  metric: 'Plastic bag imports change',             value: '−68.4%', src: 'PDF2',   confidence: 'low',    tensionId: 'tension-plastic-bag-attribution' },
+  { year: '2023→24',  metric: 'Plastic bag imports change',             value: '−68.4%', src: 'PDF2',   confidence: 'tension', tensionId: 'tension-plastic-bag-attribution' },
+  { year: '2010-2020', metric: 'Previous strategy collection target',   value: '100% target → ~85% household / 54% business actual', src: 'HOW', confidence: 'medium' },
+  // Global plastic baseline (DYVÓ — Geyer et al. 2017 cumulative, 1950-2015)
+  { year: '2017 cum.', metric: 'Global virgin plastic produced (cumulative)', value: '8,300 Mt', src: 'DYVO', confidence: 'high' },
+  { year: '2017 cum.', metric: 'Global plastic recycled rate',          value: '~9%',  src: 'DYVO', confidence: 'high' },
+  { year: '2017 cum.', metric: 'Global plastic incinerated rate',       value: '~12%', src: 'DYVO', confidence: 'high' },
+  { year: '2017 cum.', metric: 'Global plastic landfilled / environment', value: '~79%', src: 'DYVO', confidence: 'high' },
+  { year: '2018',      metric: 'EU plastic from food packaging',        value: '39.9%', src: 'DYVO', confidence: 'high' },
 ]
 
 // ── 3. Illegal landfills ─────────────────────────────────────────────
@@ -71,6 +81,7 @@ export const moneyFigures = [
   { year: '2025',       metric: 'Pastrimi annual revenue at full collection',    value: '€7-8M (est.)', src: 'HOW', confidence: 'low' },
   { year: '2004-06',    metric: 'Mirash construction cost',                      value: '~€3.5M', src: 'HOW', confidence: 'medium' },
   { year: '2025',       metric: 'Citizens who paid Municipality during dispute', value: '~21,000', src: 'HOW', confidence: 'medium' },
+  { year: '2023',       metric: 'Pastrimi-submitted new clients (June 2023)',    value: '~25,000 (not registered by Municipality)', src: 'HOW', confidence: 'medium' },
   { year: '2020-22',    metric: 'MPG-CE program total',                          value: '€7M',    src: 'PG-CE', confidence: 'high' },
   { year: '2024-27',    metric: 'CE-PG proposed',                                value: '€20M',   src: 'PG-CE', confidence: 'high' },
   { year: 'total',      metric: 'KIWMS total implementation budget',             value: '€105.15M', src: 'PG-CE', confidence: 'high' },
@@ -79,6 +90,10 @@ export const moneyFigures = [
   { year: '2024-27',    metric: 'EU Reform & Growth Facility (Western Balkans)', value: '€6 billion', src: 'PDF2', confidence: 'high' },
   { year: '2023',       metric: 'CDW removal cost (per construction container)', value: '~€80 / 8-10 m³', src: 'HOW', confidence: 'medium' },
   { year: '2023',       metric: 'Kosovo GDP',                                    value: '€9.7 billion', src: 'PDF2', confidence: 'high' },
+  { year: '2023',       metric: 'Kosovo sector mix',                             value: 'services 57.5% / industry 32.8% / agriculture 9.7%', src: 'PDF2', confidence: 'high' },
+  { year: '2030',       metric: 'EU CE measures projected GDP increase',         value: '~+0.5% by 2030', src: 'PDF2', confidence: 'high' },
+  { year: '2030',       metric: 'EU new jobs projected from CE measures',        value: 'up to 700,000', src: 'PDF2', confidence: 'high' },
+  { year: 'design',     metric: 'Product environmental impact determined at design stage', value: '80%', src: 'PDF2', confidence: 'high' },
 ]
 
 // ── 5. Equipment + infrastructure ────────────────────────────────────
@@ -89,11 +104,22 @@ export const equipmentFigures = [
   { year: '2024', metric: 'JICA grant aid total',                value: '543M JPY / €4.83M', src: 'HOW', confidence: 'high' },
   { year: '2024', metric: 'JICA total compactor trucks',         value: '~40 (Pastrimi 10 + Ekoregjioni ~30)', src: 'HOW', confidence: 'high' },
   { year: '2020-22', metric: 'MPG-CE collection trucks delivered', value: '23', src: 'PG-CE', confidence: 'high' },
+  { year: '2020-22', metric: 'MPG-CE skipper trucks',            value: '4',     src: 'PG-CE', confidence: 'high' },
+  { year: '2020-22', metric: 'MPG-CE sweeping machines',         value: '11',    src: 'PG-CE', confidence: 'high' },
+  { year: '2020-22', metric: 'MPG-CE tractors',                  value: '3',     src: 'PG-CE', confidence: 'high' },
+  { year: '2020-22', metric: 'MPG-CE 240L containers',           value: '3,000', src: 'PG-CE', confidence: 'high' },
+  { year: '2020-22', metric: 'MPG-CE 120L containers',           value: '11,000', src: 'PG-CE', confidence: 'high' },
+  { year: '2020-22', metric: 'MPG-CE 1.1m³ containers',          value: '2,400', src: 'PG-CE', confidence: 'high' },
   { year: '2020-22', metric: 'MPG-CE total containers delivered', value: '16,400', src: 'PG-CE', confidence: 'high' },
   { year: '2020-22', metric: 'MPG-CE home composters',           value: '3,500', src: 'PG-CE', confidence: 'high' },
+  { year: '2020-22', metric: 'MPG-CE target municipalities',     value: '38 (all)', src: 'PG-CE', confidence: 'high' },
   { year: '2020-22', metric: 'MPG-CE awarded municipalities',    value: '24 of 38 (~63%)', src: 'PG-CE', confidence: 'high' },
+  { year: '2017→21', metric: 'New households added to formal collection', value: '70,000+', src: 'PG-CE', confidence: 'medium' },
+  { year: '2021', metric: 'Households with separate collection (17 munis)', value: '30,162', src: 'PG-CE', confidence: 'medium' },
   { year: '2024', metric: 'Mirash annual intake',                value: '~160,000 t', src: 'HOW', confidence: 'medium' },
+  { year: '2015', metric: 'Mirash share of national waste',      value: '~one-third (~100,000 t in 2015)', src: 'HOW', confidence: 'low' },
   { year: '2024', metric: 'Mirash size',                         value: '7 hectares (~10 football pitches)', src: 'HOW', confidence: 'medium' },
+  { year: '2018-25', metric: 'Mirash methane projection (academic IPCC/LandGEM)', value: '50.74-53.74 Gg', src: 'HOW', confidence: 'low' },
   { year: '2024', metric: 'Mirash "landfill lake" rise rate',    value: '>1 m / year', src: 'HOW', confidence: 'medium' },
   { year: '2008', metric: 'Public landfills constructed (EU-funded)', value: '7 (2001-2008)', src: 'HOW', confidence: 'high' },
   { year: '2024', metric: 'Public landfills with leachate treatment', value: '0', src: 'HOW', confidence: 'high' },
@@ -122,6 +148,8 @@ export const surveyFigures = [
   { year: '2025', metric: 'Pastrimi clients (Municipality count)', value: '~72,000',                   src: 'HOW', confidence: 'high' },
   { year: '2025', metric: 'Client register gap',                   value: '~23,000',                   src: 'HOW', confidence: 'high' },
   { year: '2023', metric: 'DYVÓ survey respondents',               value: 'n=150',                     src: 'DYVO', confidence: 'high' },
+  { year: '2023', metric: 'DYVÓ largest age cohort in survey',     value: '21-25 (15.3%)',             src: 'DYVO', confidence: 'high' },
+  { year: '2023', metric: 'DYVÓ municipalities covered (focus groups)', value: '7 (Pristina, Prizren, Peja, Gjakova, Gjilan, Ferizaj, Mitrovica)', src: 'DYVO', confidence: 'high' },
   { year: '2023', metric: 'Informal waste-picker daily yield',     value: '~100 kg → ~€15',            src: 'HOW', confidence: 'medium' },
 ]
 
@@ -135,28 +163,35 @@ export const performanceFigures = [
   { year: '2024', metric: 'Compliance with planning requirements',          value: '65%',    src: 'PDF2',  confidence: 'high' },
   { year: '2017', metric: 'Municipalities reporting annually to AMMK/KEPA', value: '3 of 38', src: 'PG-CE', confidence: 'high' },
   { year: '2021', metric: 'Municipalities reporting annually to AMMK/KEPA', value: '35 of 38', src: 'PG-CE', confidence: 'high' },
+  { year: '2024', metric: 'Public landfills (2001-2008) operating beyond planned lifespan', value: 'most', src: 'HOW', confidence: 'high' },
+  { year: '2020 vs 2019', metric: 'Pristina region waste collection growth', value: '+2.2%', src: 'DYVO', confidence: 'medium' },
+  { year: '2020 vs 2019', metric: 'Other regions waste collection growth',   value: '+0.5%', src: 'DYVO', confidence: 'medium' },
 ]
 
 // ── 10. Key dates + legislative timeline ─────────────────────────────
 export const timelineEvents = [
-  { date: '24 May 2012',    event: 'Kosovo Waste Law No. 04/L-060 enacted',                                  src: 'HOW',  confidence: 'high' },
+  { date: '24 May 2012',    event: 'Kosovo Waste Law No. 04/L-060 enacted',                                  src: 'HOW,DYVO', confidence: 'high' },
   { date: 'May 2021',       event: 'MMPHI adopts Kosovo Integrated Waste Management Strategy 2021-2030',     src: 'HOW',  confidence: 'high' },
   { date: '2022',           event: 'Law amending Law on Waste 08/L-071',                                     src: 'DYVO', confidence: 'medium' },
-  { date: 'April 2024',     event: 'Strategy revised; current version 2024-2030',                            src: 'PDF2', confidence: 'medium' },
+  { date: 'April 2024',     event: 'Strategy revised; current version 2024-2030',                            src: 'PDF2', confidence: 'medium', tensionId: 'tension-x' },
   { date: 'October 2024',   event: 'Concept Document on Integrated Waste Management Reform endorsed',         src: 'MAZ',  confidence: 'medium' },
-  { date: '1 December 2023', event: 'Pristina Waste Management Regulation (original)',                       src: 'HOW',  confidence: 'high' },
+  { date: '1 December 2023', event: 'Pristina Waste Management Regulation No. 01-030/01-227581/23 (original)', src: 'HOW',  confidence: 'high' },
   { date: '5 December 2024', event: 'Pristina Municipal Assembly amends regulation (PDK + VV bloc)',         src: 'HOW',  confidence: 'high' },
-  { date: 'December 2024',  event: 'Strategy 2024-2035 approved by Government (per Mazreku)',                src: 'MAZ',  confidence: 'medium', tensionId: 'tension-x' },
+  { date: '6 December 2024', event: 'Amendment recorded as no. 01-030/01-161704/24',                         src: 'HOW',  confidence: 'high' },
+  { date: 'December 2024',  event: 'Strategy 2024-2035 approved by Government (per Mazreku)',                src: 'MAZ',  confidence: 'tension', tensionId: 'tension-x' },
   { date: '1 January 2025', event: 'Pastrimi begins billing citizens directly',                              src: 'HOW',  confidence: 'high' },
   { date: '5 February 2025', event: 'Municipality announces citizens not obligated to pay Pastrimi',         src: 'HOW',  confidence: 'high' },
   { date: 'Mid-Feb 2025',   event: 'Pastrimi halts collection; emergency declared',                          src: 'HOW',  confidence: 'high' },
-  { date: '19 May 2025',    event: 'Ombudsperson convenes meeting (Mayor Rama absent)',                      src: 'HOW',  confidence: 'high' },
+  { date: '19 May 2025',    event: 'Ombudsperson convenes meeting (Reçica attends; Mayor Rama absent)',      src: 'HOW',  confidence: 'high' },
   { date: 'Early June 2025', event: 'Supreme Court of Kosovo upholds the regulation',                        src: 'HOW',  confidence: 'high' },
   { date: '24 June 2025',   event: 'Pastrimi worker protest at company building',                            src: 'HOW',  confidence: 'high' },
-  { date: '25 June 2025',   event: 'Mediation: Municipality returns funds to Pastrimi; strike ends',         src: 'HOW',  confidence: 'high' },
+  { date: '25 June 2025',   event: 'Mediation: Municipality returns €2.7M to Pastrimi; strike ends',         src: 'HOW',  confidence: 'high' },
   { date: '2024',           event: 'DRS secondary legislation passed',                                       src: 'PDF2', confidence: 'medium' },
-  { date: 'Jan 2025',       event: 'DRS rollout planned',                                                    src: 'PDF2', confidence: 'low',    tensionId: 'tension-y' },
+  { date: '2024',           event: 'Plastic bag Administrative Order (Order 04/2025 cited; date contested)', src: 'PDF2', confidence: 'tension', tensionId: 'tension-plastic-bag-attribution' },
+  { date: 'Jan 2025',       event: 'DRS rollout planned (launch status unverified — see Tension Y)',         src: 'PDF2', confidence: 'tension', tensionId: 'tension-y' },
+  { date: 'Late 2025',      event: 'Mayor Përparim Rama (LDK) wins Pristina runoff',                         src: 'HOW',  confidence: 'high' },
   { date: 'Nov-Dec 2025',   event: 'Drafting + finalization of new Law on Integrated Waste Management',      src: 'MAZ',  confidence: 'medium' },
+  { date: 'Jan 2026',       event: 'Mayor Rama has not yet presented governing cabinet (per KOHA)',          src: 'HOW',  confidence: 'medium' },
   { date: 'Feb-Mar 2026',   event: 'New Law: Government approval (planned)',                                 src: 'MAZ',  confidence: 'medium' },
   { date: 'Aug-Sep 2026',   event: 'New Law: Assembly approval (planned)',                                   src: 'MAZ',  confidence: 'medium' },
   { date: 'Feb-Mar 2027',   event: 'Secondary legislation incl. EPR (planned)',                              src: 'MAZ',  confidence: 'medium' },
